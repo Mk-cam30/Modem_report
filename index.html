@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>របាយការណ៍ដំឡើងប្រព័ន្ធ Modem ប្រចាំថ្ងៃ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #0088cc;
+      --primary-hover: #006da3;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #86efac;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin: 0 0 4px;
+      color: #0c4a6e;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .section {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin: 0 0 10px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    select, input[type="date"], input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 136, 204, 0.15);
+    }
+    .num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .num-row:last-child {
+      margin-bottom: 0;
+    }
+    .num-row label {
+      margin: 0;
+      flex: 1;
+      font-weight: 500;
+    }
+    .sub-row {
+      padding-left: 16px;
+      border-left: 3px solid #cbd5e1;
+      margin-top: -4px;
+      margin-bottom: 12px;
+    }
+    .sub-row label {
+      font-size: 0.84rem;
+      color: #475569;
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-step {
+      width: 34px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-step:active { background: #cbd5e1; }
+    .stepper input {
+      width: 72px;
+      text-align: center;
+      padding: 7px 6px;
+      font-weight: 600;
+    }
+    .check-badge {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .check-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+    .check-err {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+    .check-neutral {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .sim-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-row input {
+      text-align: center;
+    }
+    .sim-slash {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+    .preview-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      margin-bottom: 14px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    button.action-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .btn-telegram {
+      background: var(--primary);
+    }
+    .btn-telegram:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-telegram:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+    .btn-copy {
+      background: #334155;
+      flex: 0.45;
+    }
+    .toast {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ok-text);
+      margin-top: 8px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>របាយការណ៍ដំឡើងប្រព័ន្ធ Modem ប្រចាំថ្ងៃ</h1>
+    <p class="subtitle">បញ្ចូលទិន្នន័យឱ្យត្រឹមត្រូវ ដើម្បីបញ្ជូនទៅ Telegram (@mk_hong16)</p>
+
+    <!-- Basic Info -->
+    <div class="section">
+      <div class="field">
+        <label for="reportDate">កាលបរិច្ឆេទ</label>
+        <input type="date" id="reportDate" />
+      </div>
+      <div class="field">
+        <label for="unitSelect">អង្គភាព *</label>
+        <select id="unitSelect">
+          <option value="">-- សូមជ្រើសរើសអង្គភាព --</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Modem & Total Meters -->
+    <div class="section">
+      <div class="num-row">
+        <label for="modem">1. ប្រព័ន្ធ Modem ដំឡើងថ្មី (គ្រឿង)</label>
+        <div class="stepper">
+          <button type="button" class="btn-step" data-target="modem" data-delta="-1">−</button>
+          <input type="number" id="modem" min="0" value="0" />
+          <button type="button" class="btn-step" data-target="modem" data-delta="1">+</button>
+        </div>
+      </div>
+      <div class="num-row">
+        <label for="totalMeter">2. នាឡិកាស្ទង់ដំឡើងរួចសរុប (គ្រឿង)</label>
+        <div class="stepper">
+          <button type="button" class="btn-step" data-target="totalMeter" data-delta="-1">−</button>
+          <input type="number" id="totalMeter" min="0" value="0" />
+          <button type="button" class="btn-step" data-target="totalMeter" data-delta="1">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group A: EDMI + LG -->
+    <div class="section">
+      <p class="section-title">ផ្ទៀងផ្ទាត់ប្រភេទម៉ែត្រ (EDMI + LG = សរុប)</p>
+      <div class="num-row">
+        <label for="edmi">- EDMI សរុប (គ្រឿង)</label>
+        <div class="stepper">
+          <button type="button" class="btn-step" data-target="edmi" data-delta="-1">−</button>
+          <input type="number" id="edmi" min="0" value="0" />
+          <button type="button" class="btn-step" data-target="edmi" data-delta="1">+</button>
+        </div>
+      </div>
+      <div class="num-row">
+        <label for="lg">- LG សរុប (គ្រឿង)</label>
+        <div class="stepper">
+          <button type="button" class="btn-step" data-target="lg" data-delta="-1">−</button>
+          <input type="number" id="lg" min="0" value="0" />
+          <button type="button" class="btn-step" data-target="lg" data-delta="1">+</button>
+        </div>
+      </div>
+      <div id="checkBrand" class="check-badge check-neutral">សូមបញ្ចូលចំនួន...</div>
+    </div>
+
+    <!-- Group B: Main (+ Optional Solar) + EDC Check -->
+    <div class="section">
+      <p class="section-title">ផ្ទៀងផ្ទាត់ទីតាំងប្រើប្រាស់ (Main + EDC Check = សរុប)</p>
+      <div class="num-row">
+        <label for="mainMeter">3. នាឡិកាស្ទង់ Main សរុប (គ្រឿង)</label>
+        <div class="stepper">
+          <button type="button" class="btn-step" data-target="mainMeter" data-delta="-1">−</button>
+          <input type="number" id="mainMeter" min="0" value="0" />
+          <button type="button" class="btn-step" data-target="mainMeter" data-delta="1">+</button>
+        </div>
+      </div>
+      <div class="num-row sub-row">
+        <label for="solar">- Solar (មិនបំពេញក៏បាន)</label>
+        <div class="stepper">
+          <input type="number" id="solar" min="0" placeholder="—" style="width: 90px;" />
+        </div>
+      </div>
+      <div class="num-row">
+        <label for="edcPublic">4. នាឡិកាស្ទង់ EDC Check តាមបន្ទប់ភ្លើងសាធារណៈ (គ្រឿង)</label>
+        <div class="stepper">
+          <button type="button" class="btn-step" data-target="edcPublic" data-delta="-1">−</button>
+          <input type="number" id="edcPublic" min="0" value="0" />
+          <button type="button" class="btn-step" data-target="edcPublic" data-delta="1">+</button>
+        </div>
+      </div>
+      <div class="num-row">
+        <label for="edcPrivate">5. នាឡិកាស្ទង់ EDC Check ឯកជន (គ្រឿង)</label>
+        <div class="stepper">
+          <button type="button" class="btn-step" data-target="edcPrivate" data-delta="-1">−</button>
+          <input type="number" id="edcPrivate" min="0" value="0" />
+          <button type="button" class="btn-step" data-target="edcPrivate" data-delta="1">+</button>
+        </div>
+      </div>
+      <div id="checkType" class="check-badge check-neutral">សូមបញ្ចូលចំនួន...</div>
+    </div>
+
+    <!-- Optional Point 6: SIM Card -->
+    <div class="section">
+      <label>6. SIM Card មានបញ្ហាប្ដូររួច (មិនបំពេញក៏បាន)</label>
+      <div class="sim-row">
+        <input type="number" id="simReplaced" min="0" placeholder="ប្ដូររួច" />
+        <span class="sim-slash">/</span>
+        <input type="number" id="simTotal" min="0" placeholder="សរុប Sim" />
+      </div>
+    </div>
+
+    <!-- Preview & Actions -->
+    <label>មើលទម្រង់សារមុនផ្ញើ</label>
+    <div class="preview-box" id="preview"></div>
+
+    <div class="actions">
+      <button type="button" class="action-btn btn-copy" id="copyBtn">ចម្លង</button>
+      <button type="button" class="action-btn btn-telegram" id="sendBtn" disabled>ផ្ញើទៅ Telegram</button>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    const TELEGRAM_USERNAME = "mk_hong16";
+
+    const UNITS = [
+      "សាខាវត្តភ្នំ",
+      "សាខាអូរបែកក្អម",
+      "សាខាចាក់អង្រែក្រោម",
+      "សាខាទួលពង្រ",
+      "សាខាអូរដឹម",
+      "អគ្គិសនីបាត់ដំបង",
+      "អគ្គិសនីសៀមរាប",
+      "អគ្គិសនីខេត្តព្រះសីហនុ",
+      "អគ្គិសនីកំពង់ចាម",
+      "អគ្គិសនីកំពង់ស្ពឺ",
+      "អគ្គិសនីត្បូងឃ្មុំ",
+      "អគ្គិសនីតាកែវ",
+      "អគ្គិសនីស្ទឹងត្រែង",
+      "អគ្គិសនីរតនគិរី",
+      "អគ្គិសនីមណ្ឌលគិរី",
+      "អគ្គិសនីក្រចេះ",
+      "អគ្គិសនីកំពត",
+      "អគ្គិសនីព្រៃវែង",
+      "អគ្គិសនីស្វាយរៀង",
+      "អគ្គិសនីបន្ទាយមានជ័យ"
+    ];
+
+    // Sort alphabetically using Khmer collation
+    UNITS.sort((a, b) => a.localeCompare(b, "km"));
+
+    const unitSelect = document.getElementById("unitSelect");
+    UNITS.forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      unitSelect.appendChild(opt);
+    });
+
+    const dateInput = document.getElementById("reportDate");
+    dateInput.value = new Date().toISOString().split("T")[0];
+
+    const ids = ["modem", "totalMeter", "edmi", "lg", "mainMeter", "edcPublic", "edcPrivate"];
+    const els = {};
+    ids.forEach(id => els[id] = document.getElementById(id));
+
+    const solarEl = document.getElementById("solar");
+    const simReplacedEl = document.getElementById("simReplaced");
+    const simTotalEl = document.getElementById("simTotal");
+    const checkBrandEl = document.getElementById("checkBrand");
+    const checkTypeEl = document.getElementById("checkType");
+    const previewEl = document.getElementById("preview");
+    const sendBtn = document.getElementById("sendBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const toastEl = document.getElementById("toast");
+
+    function getVal(el) {
+      const n = parseInt(el.value, 10);
+      return isNaN(n) || n < 0 ? 0 : n;
+    }
+
+    // +/- step buttons
+    document.querySelectorAll(".btn-step").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = els[btn.dataset.target];
+        const delta = parseInt(btn.dataset.delta, 10);
+        target.value = Math.max(0, getVal(target) + delta);
+        updateAll();
+      });
+    });
+
+    // Listen to all inputs
+    [dateInput, unitSelect, solarEl, simReplacedEl, simTotalEl, ...Object.values(els)].forEach(el => {
+      el.addEventListener("input", updateAll);
+      el.addEventListener("change", updateAll);
+    });
+
+    function buildMessage() {
+      const unit = unitSelect.value || "(មិនទាន់ជ្រើសរើសអង្គភាព)";
+      const date = dateInput.value || "-";
+      const modem = getVal(els.modem);
+      const total = getVal(els.totalMeter);
+      const edmi = getVal(els.edmi);
+      const lg = getVal(els.lg);
+      const mainM = getVal(els.mainMeter);
+      const edcPub = getVal(els.edcPublic);
+      const edcPriv = getVal(els.edcPrivate);
+      const solarRaw = solarEl.value.trim();
+
+      const lines = [
+        `📋 របាយការណ៍ដំឡើងប្រព័ន្ធ Modem ប្រចាំថ្ងៃ (${date})`,
+        `អង្គភាព: ${unit}`,
+        `1. ប្រព័ន្ធ Modem ដំឡើងថ្មី ចំនួន ${modem} គ្រឿង`,
+        `2. នាឡិកាស្ទង់ដំឡើងរួចសរុប ចំនួន ${total} គ្រឿង`,
+        `     - EDMI សរុប ចំនួន ${edmi} គ្រឿង`,
+        `     - LG      សរុប ចំនួន ${lg} គ្រឿង`,
+        `3. នាឡិកាស្ទង់ Main សរុប ចំនួន ${mainM} គ្រឿង`
+      ];
+
+      if (solarRaw !== "") {
+        lines.push(`     - Solar ចំនួន ${getVal(solarEl)} គ្រឿង`);
+      }
+
+      lines.push(`4. នាឡិកាស្ទង់ EDC Check តាមបន្ទប់ភ្លើងសាធារណៈ សរុប ចំនួន ${edcPub} គ្រឿង`);
+      lines.push(`5. នាឡិកាស្ទង់ EDC Check ឯកជន សរុប ចំនួន ${edcPriv} គ្រឿង`);
+
+      const sRep = simReplacedEl.value.trim();
+      const sTot = simTotalEl.value.trim();
+      if (sRep !== "" || sTot !== "") {
+        lines.push(`6. SIM Card មានបញ្ហាប្ដូររួច ចំនួន ${sRep || 0} / ${sTot || 0} Sim`);
+      }
+
+      lines.push(`សូមអរគុណ ។`);
+
+      return lines.join("\n");
+    }
+
+    function updateAll() {
+      const total = getVal(els.totalMeter);
+      const edmi = getVal(els.edmi);
+      const lg = getVal(els.lg);
+      const mainM = getVal(els.mainMeter);
+      const edcPub = getVal(els.edcPublic);
+      const edcPriv = getVal(els.edcPrivate);
+
+      const sumBrand = edmi + lg;
+      const sumType = mainM + edcPub + edcPriv;
+
+      const brandOk = sumBrand === total;
+      const typeOk = sumType === total;
+
+      // Validation badge 1: EDMI + LG
+      if (brandOk) {
+        checkBrandEl.className = "check-badge check-ok";
+        checkBrandEl.textContent = `✅ ត្រឹមត្រូវ៖ EDMI (${edmi}) + LG (${lg}) = ${sumBrand} (ស្មើសរុប ${total})`;
+      } else {
+        const diff = sumBrand - total;
+        const diffText = diff > 0 ? `លើស ${diff}` : `ខ្វះ ${Math.abs(diff)}`;
+        checkBrandEl.className = "check-badge check-err";
+        checkBrandEl.textContent = `❌ មិនត្រឹមត្រូវ៖ EDMI + LG = ${sumBrand} (${diffText} ធៀបនឹងសរុប ${total})`;
+      }
+
+      // Validation badge 2: Main + EDC Check
+      if (typeOk) {
+        checkTypeEl.className = "check-badge check-ok";
+        checkTypeEl.textContent = `✅ ត្រឹមត្រូវ៖ Main + EDC Check = ${sumType} (ស្មើសរុប ${total})`;
+      } else {
+        const diff = sumType - total;
+        const diffText = diff > 0 ? `លើស ${diff}` : `ខ្វះ ${Math.abs(diff)}`;
+        checkTypeEl.className = "check-badge check-err";
+        checkTypeEl.textContent = `❌ មិនត្រឹមត្រូវ៖ Main + EDC Check = ${sumType} (${diffText} ធៀបនឹងសរុប ${total})`;
+      }
+
+      const unitSelected = unitSelect.value !== "";
+      sendBtn.disabled = !(unitSelected && brandOk && typeOk);
+      previewEl.textContent = buildMessage();
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildMessage());
+        toastEl.textContent = "បានចម្លងសាររួចរាល់!";
+      } catch {
+        toastEl.textContent = "ចម្លងមិនបានទេ — សូមជ្រើសរើសអត្ថបទខាងលើដោយដៃ";
+      }
+      setTimeout(() => (toastEl.textContent = ""), 2500);
+    });
+
+    sendBtn.addEventListener("click", () => {
+      const encoded = encodeURIComponent(buildMessage());
+      window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encoded}`, "_blank");
+    });
+
+    updateAll();
+  </script>
+</body>
+</html>
