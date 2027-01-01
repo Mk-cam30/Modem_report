@@ -250,7 +250,7 @@
         <label for="modem">1. ប្រព័ន្ធ Modem ដំឡើងថ្មី (គ្រឿង)</label>
         <div class="stepper">
           <button type="button" class="btn-step" data-target="modem" data-delta="-1">−</button>
-          <input type="number" id="modem" min="0" value="0" />
+          <input type="number" id="modem" value="0" />
           <button type="button" class="btn-step" data-target="modem" data-delta="1">+</button>
         </div>
       </div>
@@ -397,17 +397,21 @@
     const copyBtn = document.getElementById("copyBtn");
     const toastEl = document.getElementById("toast");
 
-    function getVal(el) {
+    function getVal(el, allowNegative = false) {
       const n = parseInt(el.value, 10);
-      return isNaN(n) || n < 0 ? 0 : n;
+      if (isNaN(n)) return 0;
+      return allowNegative ? n : Math.max(0, n);
     }
 
     // +/- step buttons
     document.querySelectorAll(".btn-step").forEach(btn => {
       btn.addEventListener("click", () => {
-        const target = els[btn.dataset.target];
+        const targetId = btn.dataset.target;
+        const target = els[targetId];
         const delta = parseInt(btn.dataset.delta, 10);
-        target.value = Math.max(0, getVal(target) + delta);
+        const allowNeg = targetId === "modem";
+        const nextVal = getVal(target, allowNeg) + delta;
+        target.value = allowNeg ? nextVal : Math.max(0, nextVal);
         updateAll();
       });
     });
@@ -421,7 +425,7 @@
     function buildMessage() {
       const unit = unitSelect.value || "(មិនទាន់ជ្រើសរើសអង្គភាព)";
       const date = dateInput.value || "-";
-      const modem = getVal(els.modem);
+      const modem = getVal(els.modem, true);
       const total = getVal(els.totalMeter);
       const edmi = getVal(els.edmi);
       const lg = getVal(els.lg);
@@ -436,7 +440,7 @@
         `1. ប្រព័ន្ធ Modem ដំឡើងថ្មី ចំនួន ${modem} គ្រឿង`,
         `2. នាឡិកាស្ទង់ដំឡើងរួចសរុប ចំនួន ${total} គ្រឿង`,
         `     - EDMI សរុប ចំនួន ${edmi} គ្រឿង`,
-        `     - LG      សរុប ចំនួន ${lg} គ្រឿង`,
+        `     - LG   សរុប ចំនួន ${lg} គ្រឿង`,
         `3. នាឡិកាស្ទង់ Main សរុប ចំនួន ${mainM} គ្រឿង`
       ];
 
